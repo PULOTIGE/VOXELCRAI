@@ -2,7 +2,31 @@
 
 Высокопроизводительный воксельный движок на Rust с поддержкой Vulkan через wgpu, ECS системой, эволюционными алгоритмами и защитой ArchGuard Enterprise.
 
-## Особенности
+## 🆕 AI Chat & Training
+
+**Новое графическое приложение для обучения и общения с AI моделью!**
+
+- 🎨 **Минималистичный белый интерфейс** - чистый и современный дизайн
+- 💬 **Режим разговора** - общение с обученной моделью
+- 🎓 **Режим обучения** - загрузка файлов и дообучение модели
+- 🧠 **FP64 точность** - высокоточное обучение
+- 📁 **Загрузка файлов** - поддержка .txt, .md, .json, .csv
+
+[📖 Подробная документация по AI Chat](AI_CHAT_README.md)
+
+### Быстрый старт AI Chat
+
+```bash
+# Установите Rust nightly
+rustup install nightly
+rustup default nightly
+
+# Соберите и запустите
+cargo build --release
+cargo run --release
+```
+
+## Особенности движка
 
 - **Рендеринг**: wgpu (Vulkan) с fallback на HIP/ROCm для AMD Vega 20
 - **ECS**: bevy_ecs для управления сущностями
@@ -12,40 +36,48 @@
 - **Защита**: ArchGuard Enterprise (circuit-breaker, prometheus, empathy_ratio, детектор ритма 0.038 Гц)
 - **UI**: egui + eframe
 - **Bare-metal**: Поддержка AArch64 (boot.s в arm/)
+- **AI**: Система обучения и генерации с FP64 точностью
 
 ## Структура проекта
 
 ```
 adaptive-entity-engine/
 ├── src/
-│   ├── main.rs              # Точка входа
+│   ├── main.rs              # Точка входа (AI Chat GUI)
+│   ├── ai.rs                # AI модель с FP64 точностью
+│   ├── chat_ui.rs           # Графический интерфейс чата
 │   ├── voxel.rs             # Система вокселей
 │   ├── evolution.rs         # NextGen Evolution
 │   ├── lighting.rs          # Система освещения
-│   ├── renderer.rs          # wgpu рендерер
 │   ├── archguard.rs         # ArchGuard Enterprise
-│   ├── ui.rs                # egui интерфейс
 │   ├── ecs.rs               # ECS утилиты
+│   ├── lib.rs               # Библиотека
 │   └── shaders/
 │       └── point_cloud.wgsl # Шейдер для point cloud
 ├── arm/
 │   ├── boot.s               # Bare-metal AArch64 boot
 │   └── linker.ld            # Linker script
 ├── Cargo.toml
-└── README.md
+├── README.md
+└── AI_CHAT_README.md        # Документация AI Chat
 ```
 
 ## Сборка
 
-### Windows/Linux
+### AI Chat приложение (основное)
 
 ```bash
+# Установите Rust nightly
+rustup install nightly
+rustup default nightly
+
+# Соберите проект
 cargo build --release
 ```
 
-Результирующий исполняемый файл будет в `target/release/adaptive-entity-engine` (50-100 МБ).
+Результирующий исполняемый файл будет в `target/release/adaptive-entity-engine`.
 
-### Bare-metal AArch64
+### Bare-metal AArch64 (опционально)
 
 ```bash
 cargo build --target aarch64-unknown-none --release
@@ -53,18 +85,26 @@ cargo build --target aarch64-unknown-none --release
 
 ## Использование
 
-Запуск:
+### AI Chat & Training (основной режим)
+
+Запуск GUI приложения:
 ```bash
-./target/release/adaptive-entity-engine
+cargo run --release
 ```
 
-### Травма-режим
+**Возможности:**
+- 💬 **Режим разговора** - общение с обученной моделью
+- 🎓 **Режим обучения** - загрузка и обработка файлов для обучения
+- 📁 Поддержка файлов: .txt, .md, .json, .csv
+- 🧠 Обучение в FP64 для высокой точности
 
-Включите травма-режим в UI для увеличения интенсивности энергии и эмоций.
+См. [AI_CHAT_README.md](AI_CHAT_README.md) для подробной инструкции.
 
-### Эволюция
+### Тестирование компонентов
 
-Используйте кнопку "Evolve Population" для запуска эволюционного алгоритма на популяции вокселей.
+```bash
+cargo run --bin test-components
+```
 
 ## Технические детали
 
