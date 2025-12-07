@@ -1,6 +1,5 @@
 use bevy_ecs::prelude::*;
 use half::f16;
-use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Voxel component: 9-13 KB per voxel

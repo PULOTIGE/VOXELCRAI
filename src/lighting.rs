@@ -1,5 +1,4 @@
 use half::f16;
-use serde::{Deserialize, Serialize};
 
 /// LightPattern: exactly 1000 bytes
 #[repr(C, packed)]

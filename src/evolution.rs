@@ -1,6 +1,5 @@
 use crate::voxel::{Genome, Voxel};
 use rand::Rng;
-use serde::{Deserialize, Serialize};
 
 /// NextGen Evolution: combine + mutate + fitness
 #[derive(Clone)]
