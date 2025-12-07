@@ -1,42 +1,36 @@
-#[cfg(feature = "gui")]
+mod training;
+mod chat_app;
+
+// Legacy modules (optional)
+#[allow(dead_code)]
 mod archguard;
-#[cfg(feature = "gui")]
+#[allow(dead_code)]
 mod ecs;
-#[cfg(feature = "gui")]
+#[allow(dead_code)]
 mod evolution;
-#[cfg(feature = "gui")]
+#[allow(dead_code)]
 mod lighting;
-#[cfg(feature = "gui")]
-mod renderer;
-#[cfg(feature = "gui")]
-mod ui;
-#[cfg(feature = "gui")]
+#[allow(dead_code)]
 mod voxel;
 
-#[cfg(feature = "gui")]
 fn main() -> Result<(), eframe::Error> {
     use eframe::egui;
-    use ui::EngineUI;
+    use chat_app::ChatApp;
     
     env_logger::init();
 
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([1920.0, 1080.0])
-            .with_title("Adaptive Entity Engine v1.0"),
+            .with_inner_size([1200.0, 800.0])
+            .with_title("CrimeAI Assistant - Neural Network Training & Chat"),
         ..Default::default()
     };
 
     eframe::run_native(
-        "Adaptive Entity Engine v1.0",
+        "CrimeAI Assistant",
         options,
         Box::new(|_cc| {
-            Ok(Box::new(EngineUI::new()))
+            Box::new(ChatApp::new())
         }),
     )
-}
-
-#[cfg(not(feature = "gui"))]
-fn main() {
-    println!("GUI feature not enabled. Run 'cargo run --bin test-components' to test core components.");
 }

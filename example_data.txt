@@ -1,0 +1,12 @@
+Hello, world! This is a test dataset for training the neural network.
+The quick brown fox jumps over the lazy dog.
+Artificial intelligence and machine learning are fascinating topics.
+Deep learning uses neural networks with multiple layers.
+Natural language processing enables computers to understand human language.
+Training data is essential for teaching AI models.
+This text file contains sample sentences for language model training.
+Each sentence provides patterns for the model to learn.
+The more diverse the training data, the better the model performs.
+FP64 precision ensures accurate gradient calculations during training.
+Rust is a powerful systems programming language with memory safety.
+Building AI applications in Rust combines performance with reliability.
